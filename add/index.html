@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Приглашение в P.S. — скоро</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <!--
+    PS-020: место под страницу-приглашение /add?code=XXXX-XXXX (D-043).
+    Реализация — PS-049: страница должна читать code из query-строки, нормализовать его,
+    проверять алфавит ABCDEFGHJKLMNPQRSTUVWXYZ23456789, показывать код и кнопку «Скопировать»,
+    не использовать аналитику/трекеры/ сторонние скрипты и не отправлять заявку автоматически.
+    Ссылка на Google Play — после PS-021.
+  -->
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../" aria-label="P.S. — на главную">
+        <img src="../assets/icon.svg" alt="" width="28" height="28">
+        <span>P.S.</span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="../how-it-works/">Как это работает</a>
+        <a href="../privacy/">Политика</a>
+        <a href="../terms/">Условия</a>
+        <a href="../delete-account/">Удаление аккаунта</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <header class="doc-header">
+      <p class="eyebrow">P.S. · Приглашение</p>
+      <h1>Страница приглашения скоро появится</h1>
+      <p class="lead">
+        Сейчас ссылка-приглашение с кодом ещё готовится. Если вам прислали код друга,
+        его можно ввести в приложении вручную.
+      </p>
+    </header>
+
+    <div class="callout">
+      <p>
+        Откройте <strong>P.S.</strong> → раздел <strong>«Друзья»</strong> →
+        <strong>«Добавить друга»</strong> и введите код из 8 символов (регистр и дефис не важны).
+      </p>
+    </div>
+
+    <p class="small">
+      Страница не собирает и не показывает персональные данные. Подробнее о сервисе —
+      в разделе <a href="../how-it-works/">«Как это работает»</a>.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="../">На главную</a>
+      <a class="btn" href="../how-it-works/">Как это работает</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <nav class="footer-links" aria-label="Навигация в подвале">
+        <a href="../">Главная</a>
+        <a href="../privacy/">Политика конфиденциальности</a>
+        <a href="../terms/">Условия использования</a>
+        <a href="../delete-account/">Удаление аккаунта</a>
+      </nav>
+      <p>P.S. (Postscript) · Разработчик: Serhii Gad · <a href="mailto:serhiigad@gmail.com">serhiigad@gmail.com</a></p>
+      <p>Сайт статический: без аналитики, трекеров и cookie. Обновлено 26 декабря 2026 г.</p>
+    </div>
+  </footer>
+</body>
+</html>

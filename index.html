@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P.S. — письма близким в выбранный срок</title>
+  <meta name="description" content="P.S. (Postscript) — Android-приложение, в котором можно написать письмо близкому человеку и отложить доставку на выбранный срок.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="P.S. — письма близким в выбранный срок">
+  <meta property="og:description" content="Напишите письмо, укажите срок — P.S. доставит его близкому человеку в приложении.">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="P.S. — на главную">
+        <img src="assets/icon.svg" alt="" width="28" height="28">
+        <span>P.S.</span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="how-it-works/">Как это работает</a>
+        <a href="privacy/">Политика</a>
+        <a href="terms/">Условия</a>
+        <a href="delete-account/">Удаление аккаунта</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page page--wide">
+    <section class="hero">
+      <p class="eyebrow">P.S. · Postscript</p>
+      <h1>Письма близким, которые придут в выбранный срок</h1>
+      <p class="lead">
+        Напишите письмо, укажите срок — <strong>P.S.</strong> доставит его близкому
+        человеку в приложении. Напоминания дадут время передумать и перенести отправку.
+      </p>
+      <div class="hero-actions">
+        <span class="play-soon" aria-disabled="true">Скоро в Google Play</span>
+        <a class="btn" href="how-it-works/">Как это работает</a>
+      </div>
+      <p class="hint">Ссылка на Google Play появится после публикации приложения.</p>
+    </section>
+
+    <section aria-labelledby="docs-title">
+      <h2 id="docs-title" class="small" style="text-transform: uppercase; letter-spacing: .08em; margin-top: 0;">Документы и помощь</h2>
+      <div class="grid">
+        <a class="card" href="how-it-works/">
+          <h2>Как это работает</h2>
+          <p>Коротко о пути письма: вход, друзья, письмо, срок, напоминания и доставка.</p>
+          <span class="card-link">Читать →</span>
+        </a>
+        <a class="card" href="privacy/">
+          <h2>Политика конфиденциальности</h2>
+          <p>Какие данные обрабатывает P.S., зачем, где хранит, кому передаёт и как их удалить.</p>
+          <span class="card-link">Открыть →</span>
+        </a>
+        <a class="card" href="terms/">
+          <h2>Условия использования</h2>
+          <p>Правила сервиса: «как есть», ограничения, запрещённый контент, ответственность.</p>
+          <span class="card-link">Открыть →</span>
+        </a>
+        <a class="card" href="delete-account/">
+          <h2>Удаление аккаунта</h2>
+          <p>Как удалить аккаунт в приложении или через поддержку и какие данные удаляются.</p>
+          <span class="card-link">Открыть →</span>
+        </a>
+      </div>
+      <p>
+        <strong>Внешний вид.</strong> В приложении пять тем оформления, включая светлую и тёмную.
+        Настройки («Принимать заявки в друзья», тема, уведомления) хранятся в профиле, а часть
+        настроек — локально на устройстве.
+      </p>
+      <p>
+        <strong>Как это работает.</strong> Если вы ещё не пользовались P.S., начните с раздела
+        <a href="how-it-works/">«Как работает P.S.»</a> — там коротко описаны вход, друзья, письмо,
+        срок, напоминания и доставка.
+      </p>
+      <p>
+        <strong>Друзьям и близким.</strong> Поделитесь с близким человеком кодом из раздела «Друзья»:
+        без него он не сможет принять ваше письмо. Берегите свой аккаунт Google — доступ к нему
+        даёт доступ к приложению.
+      </p>
+    </section>
+
+    <section aria-labelledby="honest-title">
+      <h2 id="honest-title">Что важно знать</h2>
+      <div class="callout">
+        <p>
+          <strong>P.S. не узнаёт о смерти, не является завещанием и не службой экстренной помощи.</strong>
+          Письмо доставит сам сервис в назначенный срок, если получатель — ваш друг в P.S.
+          и сервис работает.
+        </p>
+      </div>
+      <ul>
+        <li>Только текст: без фото, файлов и голосовых сообщений.</li>
+        <li>Получатели — только друзья в P.S.; дружба подтверждается по личному коду.</li>
+        <li>Доставка выполняется сервером, напоминания приходят до срока. В push нет текста письма.</li>
+        <li>Приложение бесплатное, без рекламы внутри приложения.</li>
+        <li>
+          В MVP письма хранятся на сервере в открытом виде — без сквозного (end-to-end) шифрования.
+          Подробности — в <a href="privacy/">Политике конфиденциальности</a>.
+        </li>
+        <li>Сервис работает на инфраструктуре Google Firebase и GitHub Actions; вечную работу сервиса гарантировать нельзя.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <nav class="footer-links" aria-label="Навигация в подвале">
+        <a href="how-it-works/">Как это работает</a>
+        <a href="privacy/">Политика конфиденциальности</a>
+        <a href="terms/">Условия использования</a>
+        <a href="delete-account/">Удаление аккаунта</a>
+      </nav>
+      <p>P.S. (Postscript) · Разработчик: Serhii Gad · <a href="mailto:serhiigad@gmail.com">serhiigad@gmail.com</a></p>
+      <p>Сайт статический: без аналитики, трекеров и cookie. Обновлено 26 декабря 2026 г.</p>
+    </div>
+  </footer>
+</body>
+</html>
