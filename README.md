@@ -18,8 +18,8 @@
 | Политика конфиденциальности | <https://serhiigad.github.io/postscript-site/privacy/> | `privacy/index.html` |
 | Условия использования | <https://serhiigad.github.io/postscript-site/terms/> | `terms/index.html` |
 | Удаление аккаунта | <https://serhiigad.github.io/postscript-site/delete-account/> | `delete-account/index.html` |
-| Приглашение (заготовка PS-049) | <https://serhiigad.github.io/postscript-site/add/> | `add/index.html` |
-| Место под Digital Asset Links (PS-049) | <https://serhiigad.github.io/postscript-site/.well-known/> | `.well-known/README.md` |
+| Приглашение (PS-049) | <https://serhiigad.github.io/postscript-site/add?code=XXXX-XXXX> | `add/index.html` |
+| Место под Digital Asset Links (PS-049) | <https://serhiigad.github.io/postscript-site/.well-known/> | `.well-known/README.md`; сам `assetlinks.json` — в корне `serhiigad.github.io` |
 
 В приложении (`PsLinks.kt`) используются адреса без завершающего слеша:
 `https://serhiigad.github.io/postscript-site/privacy`, `.../terms`, `.../delete-account` —
@@ -34,7 +34,7 @@ GitHub Pages перенаправляет их на версии со слеше
 │   └── README.md              # место под assetlinks.json; см. раздел «PS-049»
 ├── 404.html                   # страница 404 для GitHub Pages
 ├── add/
-│   └── index.html             # заготовка страницы-приглашения /add?code=... (PS-049)
+│   └── index.html             # страница-приглашение /add?code=... (PS-049, один встроенный скрипт)
 ├── assets/
 │   ├── icon.svg               # иконка P.S. (SVG, без внешних запросов)
 │   └── style.css              # общие стили: тёмная/светлая тема, без внешних шрифтов
@@ -52,8 +52,11 @@ GitHub Pages перенаправляет их на версии со слеше
 
 ## Правила сайта
 
-- Только статика: HTML + CSS + один SVG. **Без JavaScript, внешних шрифтов, CDN, счётчиков,
-  аналитики, cookie, форм и сторонних запросов.**
+- Только статика: HTML + CSS + один SVG. **Без внешних запросов, шрифтов, CDN, счётчиков,
+  аналитики, cookie, форм и сторонних скриптов.** Исключение — один встроенный (inline) скрипт
+  на странице `/add` (PS-049): он читает `code` из адресной строки, нормализует и проверяет
+  алфавит, показывает код и копирует его в буфер обмена. Скрипт не делает сетевых запросов,
+  не пишет в хранилище и не отправляет заявку; при отключённом JS работает ручная инструкция.
 - Никаких секретов, токенов, keystore, `google-services.json`, отпечатков сертификатов,
   персональных данных и реальных писем в репозитории.
 - Тексты и палитра согласованы с дизайн-системой приложения: тёмная тема по умолчанию,
@@ -122,27 +125,18 @@ foreach ($p in @('privacy', 'terms', 'delete-account')) {
 
 ### `/add?code=...` и `.well-known/assetlinks.json` (PS-049, D-043)
 
-- `add/index.html` — заготовка без скриптов и без чтения кода. В PS-049 здесь появится
-  статическая страница, которая читает `code` из query-строки, нормализует его, проверяет
-  алфавит `ABCDEFGHJKLMNPQRSTUVWXYZ23456789`, показывает код и кнопку «Скопировать», не собирает
-  данные и не отправляет заявку автоматически. Ссылка на Play — после PS-021.
-- `.well-known/` — место под `assetlinks.json` для HTTPS App Link.
-
-**Важное ограничение project site.** Сайт живёт по пути `/postscript-site/`, поэтому файл
-`.well-known/assetlinks.json` из этого репозитория будет доступен по адресу
-`https://serhiigad.github.io/postscript-site/.well-known/assetlinks.json`. Но Android для
-App Link проверяет `https://serhiigad.github.io/.well-known/assetlinks.json` — строго в корне
-хоста. Это корень пользовательского сайта `serhiigad.github.io`, а не `postscript-site`.
-Варианты для PS-049 (решить с заказчиком):
-
-1. подключить отдельный домен к `postscript-site` и положить `assetlinks.json` в его корень;
-2. добавить файл в корень репозитория `serhiigad.github.io` (не затрагивая чужие проекты,
-   только по согласованию);
-3. оставить `postscript://add?code=...` как основной fallback, а HTTPS-лендинг использовать
-   без App Link.
-
-Не коммитить в репозиторий keystore, `google-services.json` и временные токены; отпечаток
-сертификата для `assetlinks.json` согласуется в PS-025/PS-049.
+- `add/index.html` (PS-049, 28.12.2026) — готовая страница-приглашение: читает `code` из
+  query-строки, нормализует (регистр, пробелы, дефис) и проверяет алфавит
+  `ABCDEFGHJKLMNPQRSTUVWXYZ23456789`, показывает код `XXXX-XXXX`, кнопку «Скопировать код»
+  и инструкцию «P.S. → Друзья → Добавить друга»; битая/пустая ссылка — понятная ошибка
+  и ручная инструкция. Без аналитики, cookie и внешних запросов; в meta/OG нет кода.
+  Ссылка на Play — заглушка «Скоро в Google Play» до PS-021.
+- `assetlinks.json` лежит **не здесь**, а в корне пользовательского сайта
+  `serhiigad/serhiigad.github.io` → `https://serhiigad.github.io/.well-known/assetlinks.json`
+  (Android для хоста `serhiigad.github.io` проверяет только корень хоста). В каталоге
+  `.well-known/` этого репозитория — только пояснение.
+- `postscript://add?code=...` остаётся совместимым fallback; «Поделиться» и QR в приложении
+  используют HTTPS-ссылку `https://serhiigad.github.io/postscript-site/add?code=XXXX-XXXX`.
 
 ## Связанные документы основного репозитория
 

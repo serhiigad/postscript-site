@@ -274,6 +274,35 @@ p {
   border: 1px solid var(--divider);
   background: var(--surface);
   color: var(--text);
+  cursor: pointer;
+  font-family: inherit;
+  line-height: 1.4;
+}
+
+/* Страница-приглашение /add (PS-049) */
+
+.invite-code {
+  margin: 4px 0 2px;
+  font-family: var(--font-mono);
+  font-size: clamp(1.8rem, 7vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.invite .hero-actions {
+  margin: 14px 0 4px;
+}
+
+.callout ol {
+  margin: 0 0 1em;
+  padding-left: 1.35em;
+}
+
+.callout li {
+  margin: 0.35em 0;
 }
 
 .btn:hover {

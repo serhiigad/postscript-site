@@ -3,19 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Приглашение в P.S. — скоро</title>
+  <title>Приглашение в P.S.</title>
+  <meta name="description" content="Приглашение в приложение P.S. — письма близким в выбранный срок. Страница показывает личный код приглашения.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="Приглашение в P.S.">
+  <meta property="og:description" content="Личный код приглашения в приложение P.S. Страница не собирает данные.">
+  <meta property="og:type" content="website">
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
   <!--
-    PS-020: место под страницу-приглашение /add?code=XXXX-XXXX (D-043).
-    Реализация — PS-049: страница должна читать code из query-строки, нормализовать его,
-    проверять алфавит ABCDEFGHJKLMNPQRSTUVWXYZ23456789, показывать код и кнопку «Скопировать»,
-    не использовать аналитику/трекеры/ сторонние скрипты и не отправлять заявку автоматически.
-    Ссылка на Google Play — после PS-021.
+    PS-049, D-043: страница-приглашение /add?code=XXXX-XXXX.
+    Скрипт ниже встроенный: читает code из адресной строки, нормализует и проверяет
+    алфавит ABCDEFGHJKLMNPQRSTUVWXYZ23456789, показывает код и кнопку «Скопировать».
+    Нет внешних запросов, аналитики, cookie, хранилища и отправки заявки.
+    Ссылка на Google Play — после PS-021 (сейчас заглушка «Скоро в Google Play»).
   -->
   <a class="skip-link" href="#main">К содержанию</a>
 
@@ -37,29 +41,60 @@
   <main id="main" class="page">
     <header class="doc-header">
       <p class="eyebrow">P.S. · Приглашение</p>
-      <h1>Страница приглашения скоро появится</h1>
+      <h1>Вас приглашают в P.S.</h1>
       <p class="lead">
-        Сейчас ссылка-приглашение с кодом ещё готовится. Если вам прислали код друга,
-        его можно ввести в приложении вручную.
+        Друг прислал вам личный код приглашения. Если приложение P.S. уже установлено,
+        ссылка сама откроет экран «Добавить друга» с этим кодом.
       </p>
     </header>
 
+    <section id="invite-valid" class="callout invite" aria-labelledby="invite-valid-title" hidden>
+      <p id="invite-valid-title" class="small">Код приглашения</p>
+      <p id="invite-code" class="invite-code">XXXX-XXXX</p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" id="invite-copy">Скопировать код</button>
+        <span id="invite-copy-status" class="small" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section id="invite-invalid" class="callout callout--danger" role="alert" hidden>
+      <p id="invite-error">Код в ссылке указан неверно.</p>
+      <p>Введите код вручную в приложении — он состоит из 8 букв и цифр.</p>
+    </section>
+
     <div class="callout">
-      <p>
-        Откройте <strong>P.S.</strong> → раздел <strong>«Друзья»</strong> →
-        <strong>«Добавить друга»</strong> и введите код из 8 символов (регистр и дефис не важны).
+      <p><strong>Как добавить друга в P.S.:</strong></p>
+      <ol>
+        <li>Откройте приложение <strong>P.S.</strong> (если его ещё нет — скоро в Google Play).</li>
+        <li>Перейдите в раздел <strong>«Друзья»</strong> → <strong>«Добавить друга»</strong>.</li>
+        <li>Введите код из 8 символов (регистр и дефис не важны) или отсканируйте QR-код друга.</li>
+        <li>Проверьте найденного пользователя и нажмите <strong>«Отправить заявку»</strong> — заявка сама не отправляется.</li>
+      </ol>
+      <p class="small">
+        На этой странице код нужен только для удобства: его можно скопировать и вставить в приложение.
       </p>
     </div>
 
-    <p class="small">
-      Страница не собирает и не показывает персональные данные. Подробнее о сервисе —
-      в разделе <a href="../how-it-works/">«Как это работает»</a>.
-    </p>
+    <noscript>
+      <div class="callout">
+        <p>
+          В браузере отключён JavaScript, поэтому код из ссылки не показан.
+          Посмотрите код в адресной строке после <code>code=</code> или попросите друга прислать код ещё раз.
+        </p>
+      </div>
+    </noscript>
 
     <div class="hero-actions">
-      <a class="btn btn-primary" href="../">На главную</a>
+      <span class="play-soon">Скоро в Google Play</span>
       <a class="btn" href="../how-it-works/">Как это работает</a>
     </div>
+
+    <p class="small">
+      Страница не собирает и не показывает персональные данные, не использует аналитику, cookie и
+      сторонние скрипты. В ссылке есть только код приглашения. Подробнее —
+      в разделе <a href="../how-it-works/">«Как это работает»</a> и
+      <a href="../privacy/">Политике конфиденциальности</a>.
+    </p>
   </main>
 
   <footer class="site-footer">
@@ -71,8 +106,64 @@
         <a href="../delete-account/">Удаление аккаунта</a>
       </nav>
       <p>P.S. (Postscript) · Разработчик: Serhii Gad · <a href="mailto:serhiigad@gmail.com">serhiigad@gmail.com</a></p>
-      <p>Сайт статический: без аналитики, трекеров и cookie. Обновлено 26 декабря 2026 г.</p>
+      <p>Сайт статический: без аналитики, трекеров и cookie. Обновлено 28 декабря 2026 г.</p>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      var validBox = document.getElementById('invite-valid');
+      var invalidBox = document.getElementById('invite-invalid');
+      var errorText = document.getElementById('invite-error');
+      var codeEl = document.getElementById('invite-code');
+      var copyBtn = document.getElementById('invite-copy');
+      var copyStatus = document.getElementById('invite-copy-status');
+      if (!validBox || !invalidBox || !errorText || !codeEl || !copyBtn || !copyStatus) return;
+
+      function normalize(raw) {
+        return String(raw).toUpperCase().replace(/[\s-]+/g, '');
+      }
+      function isValid(code) {
+        if (code.length !== 8) return false;
+        for (var i = 0; i < code.length; i++) {
+          if (ALPHABET.indexOf(code.charAt(i)) < 0) return false;
+        }
+        return true;
+      }
+
+      var raw = null;
+      try {
+        raw = new URLSearchParams(window.location.search).get('code');
+      } catch (e) {
+        raw = null;
+      }
+      if (raw === null || raw.trim() === '') {
+        errorText.textContent = 'В ссылке нет кода приглашения.';
+        invalidBox.hidden = false;
+        return;
+      }
+      var code = normalize(raw);
+      if (!isValid(code)) {
+        errorText.textContent = 'Код в ссылке указан неверно.';
+        invalidBox.hidden = false;
+        return;
+      }
+      var formatted = code.slice(0, 4) + '-' + code.slice(4);
+      codeEl.textContent = formatted;
+      validBox.hidden = false;
+
+      copyBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(formatted).then(
+            function () { copyStatus.textContent = 'Код скопирован'; },
+            function () { copyStatus.textContent = 'Не удалось скопировать — выделите код вручную'; }
+          );
+        } else {
+          copyStatus.textContent = 'Не удалось скопировать — выделите код вручную';
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
