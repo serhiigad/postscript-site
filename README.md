@@ -143,3 +143,7 @@ foreach ($p in @('privacy', 'terms', 'delete-account')) {
 - `README.md`, `tasks/PS-020.md` — в приватном репозитории `serhiigad/Postscript`.
 - `PsLinks.kt` — адреса документов в приложении.
 - `ТЗ_часть_4_релиз_и_развитие.md`, §3 — состав сайта (REL-03, REL-04, REL-06).
+
+## English pages (PS-056)
+
+- `/en/`, `/en/how-it-works/`, `/en/privacy/`, `/en/terms/`, `/en/delete-account/`, `/en/add/` — English versions; Russian pages link to them and back.

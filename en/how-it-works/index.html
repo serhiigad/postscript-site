@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How it works — P.S.</title>
+  <meta name="description" content="How P.S. (Postscript) works: sign-in, friends by personal code, a letter, delivery date, reminders and delivery to recipients.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="/postscript-site/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/postscript-site/assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/postscript-site/en/" aria-label="P.S. — home">
+        <img src="/postscript-site/assets/icon.svg" alt="" width="28" height="28">
+        <span>P.S.</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/postscript-site/en/how-it-works/" aria-current="page">How it works</a>
+        <a href="/postscript-site/en/privacy/">Privacy</a>
+        <a href="/postscript-site/en/terms/">Terms</a>
+        <a href="/postscript-site/en/delete-account/">Delete account</a>
+        <a href="/postscript-site/how-it-works/" lang="ru">Русский</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <header class="doc-header">
+      <p class="eyebrow">P.S. · Guide</p>
+      <h1>How it works</h1>
+      <p class="lead">
+        Six steps from sign-in to delivery: <strong>sign in → friends → letter → date → reminders → delivery</strong>.
+      </p>
+    </header>
+
+    <div class="content">
+      <div class="callout">
+        <p>
+          <strong>P.S. is not a will and not an emergency service.</strong>
+          The app does not monitor your health and does not learn about death. The service itself
+          delivers the letter on the chosen date, if the recipient remains your friend in P.S.
+          and the service is running. In the MVP letters are stored on the server without
+          end-to-end encryption.
+        </p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h2>Sign in</h2>
+          <p>
+            Sign in to P.S. with your Google account. A demo account with email and password may be
+            used for demonstration and store review. The app never asks for or stores your Google
+            account password.
+          </p>
+          <p>
+            On first sign-in a profile is created: your name (you can change it in settings), your
+            Google avatar and an 8-character personal invite code. Your email is visible only to you
+            and is never shown to other users.
+          </p>
+        </li>
+        <li>
+          <h2>Friends</h2>
+          <p>
+            Find a friend by their personal code: enter the code in “Friends” → “Add friend” and send
+            a request. When your friend accepts, you appear in each other's friend lists. You can copy
+            your code or share it via a messenger.
+          </p>
+          <p>
+            Requests come only by code and require confirmation — you cannot add strangers in bulk.
+            Limits apply: up to 100 friends, up to 20 outgoing requests at a time and up to 20 new
+            requests per day. You can remove or block a friend; a blocked user does not see that they
+            were blocked.
+          </p>
+        </li>
+        <li>
+          <h2>The letter</h2>
+          <p>
+            Tap “Write a letter”, choose one or several friends, enter a subject (up to 80 characters)
+            and text (up to 6000 characters). You can save the letter as a draft or schedule delivery
+            right away.
+          </p>
+          <p>
+            In the MVP letters are text only: photos, files, audio and video are not supported.
+            Recipients are your friends in P.S. only. One letter can have up to 100 recipients, one
+            recipient can have no more than 10 scheduled letters, and you can have up to 50 active
+            letters in total.
+          </p>
+        </li>
+        <li>
+          <h2>The date</h2>
+          <p>
+            Choose the delivery date: in a month, 3 months, 6 months, a year, or a specific date
+            (not earlier than 1 day and not later than 30 years from now). You can move the date to
+            another one — reminders are recalculated for the new date.
+          </p>
+          <p>
+            Until a letter is delivered, you can cancel sending or delete it. A delivered letter can
+            also be deleted: it disappears for the recipient, who will see “This letter is no longer
+            available”.
+          </p>
+        </li>
+        <li>
+          <h2>Reminders</h2>
+          <p>
+            <strong>30, 14, 3 and 1 day</strong> before the date the app sends a push reminder with an
+            option to reschedule or keep the date. If notifications are off, reminders and statuses
+            are still visible in the app.
+          </p>
+          <p>
+            A reminder to the author may show the recipient's name or nickname (or the number of
+            recipients) and the number of days left. Push notifications never contain the letter's
+            subject or text. The scheduler runs about once an hour, so a reminder may arrive with a
+            small delay.
+          </p>
+        </li>
+        <li>
+          <h2>Delivery</h2>
+          <p>
+            On the chosen date the server checks the letter and delivers it to recipients in “Inbox”.
+            Only friends who are still your friends at delivery time and have not blocked you
+            (and whom you have not blocked) receive the letter. If you deleted your account or
+            canceled the letter, delivery does not happen.
+          </p>
+          <p>
+            The recipient sees a general notification “You have a letter” without the author's name
+            or text; after opening the letter they see the author's name, subject and text. The first
+            opening is marked as “Read” — the author sees delivery and read statuses. If a letter did
+            not reach some recipients, it is not delivered to them, and the author sees how many
+            letters were delivered and how many were skipped.
+          </p>
+          <p>
+            The recipient can delete their copy from “Inbox” — the author's letter remains. The
+            scheduler runs on GitHub Actions and checks dates about once an hour, so delivery may
+            happen at the next run rather than at the exact minute.
+          </p>
+        </li>
+      </ol>
+
+      <h2>Things to keep in mind</h2>
+      <ul>
+        <li>Delivery depends on the service, Firebase, GitHub Actions and the network; we cannot guarantee eternal operation or delivery at the exact minute.</li>
+        <li>Push notifications depend on the system and phone settings and may not arrive — letters and statuses are always available in the app.</li>
+        <li>P.S. is not a will and does not replace a notary or a lawyer; the service does not learn about death and does not monitor health.</li>
+        <li>P.S. is not suitable for urgent messages on which life or health depends. In an emergency, call your local emergency services (112 in Russia).</li>
+        <li>The app is intended for users aged 18 and over. In the MVP letters are stored on the server in plain text — without end-to-end encryption. Do not send passwords or bank card details.</li>
+        <li>Details are in the <a href="/postscript-site/en/privacy/">Privacy Policy</a> and <a href="/postscript-site/en/terms/">Terms of Use</a>.</li>
+      </ul>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/postscript-site/en/privacy/">Privacy Policy</a>
+        <a class="btn" href="/postscript-site/en/terms/">Terms of Use</a>
+        <a class="btn" href="/postscript-site/en/delete-account/">Delete account</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="/postscript-site/en/">Home</a>
+        <a href="/postscript-site/en/privacy/">Privacy Policy</a>
+        <a href="/postscript-site/en/terms/">Terms of Use</a>
+        <a href="/postscript-site/en/delete-account/">Delete account</a>
+      </nav>
+      <p>P.S. (Postscript) · Developer: Serhii Gad · <a href="mailto:serhiigad@gmail.com">serhiigad@gmail.com</a></p>
+      <p>This site is static: no analytics, trackers or cookies. Updated December 31, 2026.</p>
+    </div>
+  </footer>
+</body>
+</html>

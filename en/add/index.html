@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invitation to P.S.</title>
+  <meta name="description" content="Invitation to the P.S. app — letters to someone close, delivered when the time comes. This page shows a personal invite code.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="Invitation to P.S.">
+  <meta property="og:description" content="Personal invite code for the P.S. app. This page collects no data.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/postscript-site/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/postscript-site/assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/postscript-site/en/" aria-label="P.S. — home">
+        <img src="/postscript-site/assets/icon.svg" alt="" width="28" height="28">
+        <span>P.S.</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/postscript-site/en/how-it-works/">How it works</a>
+        <a href="/postscript-site/en/privacy/">Privacy</a>
+        <a href="/postscript-site/en/terms/">Terms</a>
+        <a href="/postscript-site/en/delete-account/">Delete account</a>
+        <a href="/postscript-site/add/" lang="ru">Русский</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <header class="doc-header">
+      <p class="eyebrow">P.S. · Invitation</p>
+      <h1>You are invited to P.S.</h1>
+      <p class="lead">
+        A friend sent you a personal invite code. If the P.S. app is already installed,
+        the link opens the “Add friend” screen with this code.
+      </p>
+    </header>
+
+    <section id="invite-valid" class="callout invite" aria-labelledby="invite-valid-title" hidden>
+      <p id="invite-valid-title" class="small">Invite code</p>
+      <p id="invite-code" class="invite-code">XXXX-XXXX</p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" id="invite-copy">Copy code</button>
+        <span id="invite-copy-status" class="small" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section id="invite-invalid" class="callout callout--danger" role="alert" hidden>
+      <p id="invite-error">The code in the link is not valid.</p>
+      <p>Enter the code manually in the app — it has 8 letters and digits.</p>
+    </section>
+
+    <div class="callout">
+      <p><strong>How to add a friend in P.S.:</strong></p>
+      <ol>
+        <li>Open the <strong>P.S.</strong> app (not on Google Play yet — coming soon).</li>
+        <li>Go to <strong>“Friends”</strong> → <strong>“Add friend”</strong>.</li>
+        <li>Enter the 8-character code (case and hyphen do not matter) or scan your friend's QR code.</li>
+        <li>Check the found user and tap <strong>“Send request”</strong> — the request is not sent automatically.</li>
+      </ol>
+      <p class="small">
+        The code on this page is only for convenience: you can copy it and paste it into the app.
+      </p>
+    </div>
+
+    <noscript>
+      <div class="callout">
+        <p>
+          JavaScript is disabled in your browser, so the code from the link is not shown.
+          Look at the code in the address bar after <code>code=</code> or ask your friend to send it again.
+        </p>
+      </div>
+    </noscript>
+
+    <div class="hero-actions">
+      <span class="play-soon">Coming soon to Google Play</span>
+      <a class="btn" href="/postscript-site/en/how-it-works/">How it works</a>
+    </div>
+
+    <p class="small">
+      This page does not collect or show personal data and uses no analytics, cookies or
+      third-party scripts. The link contains only the invite code. More in
+      <a href="/postscript-site/en/how-it-works/">“How it works”</a> and the
+      <a href="/postscript-site/en/privacy/">Privacy Policy</a>.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="/postscript-site/en/">Home</a>
+        <a href="/postscript-site/en/privacy/">Privacy Policy</a>
+        <a href="/postscript-site/en/terms/">Terms of Use</a>
+        <a href="/postscript-site/en/delete-account/">Delete account</a>
+      </nav>
+      <p>P.S. (Postscript) · Developer: Serhii Gad · <a href="mailto:serhiigad@gmail.com">serhiigad@gmail.com</a></p>
+      <p>This site is static: no analytics, trackers or cookies. Updated December 31, 2026.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      var validBox = document.getElementById('invite-valid');
+      var invalidBox = document.getElementById('invite-invalid');
+      var errorText = document.getElementById('invite-error');
+      var codeEl = document.getElementById('invite-code');
+      var copyBtn = document.getElementById('invite-copy');
+      var copyStatus = document.getElementById('invite-copy-status');
+      if (!validBox || !invalidBox || !errorText || !codeEl || !copyBtn || !copyStatus) return;
+
+      function normalize(raw) {
+        return String(raw).toUpperCase().replace(/[\s-]+/g, '');
+      }
+      function isValid(code) {
+        if (code.length !== 8) return false;
+        for (var i = 0; i < code.length; i++) {
+          if (ALPHABET.indexOf(code.charAt(i)) < 0) return false;
+        }
+        return true;
+      }
+
+      var raw = null;
+      try {
+        raw = new URLSearchParams(window.location.search).get('code');
+      } catch (e) {
+        raw = null;
+      }
+      if (raw === null || raw.trim() === '') {
+        errorText.textContent = 'There is no invite code in the link.';
+        invalidBox.hidden = false;
+        return;
+      }
+      var code = normalize(raw);
+      if (!isValid(code)) {
+        errorText.textContent = 'The code in the link is not valid.';
+        invalidBox.hidden = false;
+        return;
+      }
+      var formatted = code.slice(0, 4) + '-' + code.slice(4);
+      codeEl.textContent = formatted;
+      validBox.hidden = false;
+
+      copyBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(formatted).then(
+            function () { copyStatus.textContent = 'Code copied'; },
+            function () { copyStatus.textContent = 'Could not copy — select the code manually'; }
+          );
+        } else {
+          copyStatus.textContent = 'Could not copy — select the code manually';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
